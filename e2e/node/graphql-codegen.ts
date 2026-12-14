@@ -2,7 +2,7 @@ import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
     overwrite: true,
-    emitLegacyCommonJSImports: false,
+    importExtension: ".js",
     schema: "./api/api.graphqls",
     documents: "./api/query.graphql",
     generates: {

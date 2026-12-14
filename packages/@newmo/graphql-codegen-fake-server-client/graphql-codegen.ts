@@ -3,7 +3,7 @@ import type { CodegenConfig } from "@graphql-codegen/cli";
 const plugin = "./dist/graphql-codegen-fake-server-client.js";
 const config: CodegenConfig = {
     overwrite: true,
-    emitLegacyCommonJSImports: false,
+    importExtension: ".js",
     schema: "./test/api/graphql/api.graphqls",
     documents: "./test/api/graphql/query.graphql",
     generates: {
