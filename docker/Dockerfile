@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:24-alpine
 
 LABEL maintainer="newmo <newmo-oss@newmo.me>"
 LABEL description="Docker Container for GraphQL Fake Server"
