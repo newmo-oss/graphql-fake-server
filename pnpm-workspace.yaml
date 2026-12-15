@@ -5,31 +5,31 @@ minimumReleaseAge: 1440
 catalog:
   # @pkg-group: apollo
   # @pkg-automerge
-  '@apollo/client': 4.1.9
+  '@apollo/client': 4.3.11
   # @pkg-group: apollo
   # @pkg-automerge
-  '@apollo/server': 5.5.1
+  '@apollo/server': 6.0.0
   # @pkg-group: apollo
   # @pkg-automerge
-  '@as-integrations/express5': 1.1.2
+  '@as-integrations/express5': 2.0.0
   # @pkg-group: biome
   # @pkg-automerge
   '@biomejs/biome': 2.4.15
   # @pkg-group: graphql-codegen
   # @pkg-automerge
-  '@graphql-codegen/cli': 7.4.2
+  '@graphql-codegen/cli': 8.0.0
   # @pkg-group: graphql-codegen
   # @pkg-automerge
-  '@graphql-codegen/plugin-helpers': 7.0.1
+  '@graphql-codegen/plugin-helpers': 8.0.0
   # @pkg-group: graphql-codegen
   # @pkg-automerge
-  '@graphql-codegen/typescript': 6.0.1
+  '@graphql-codegen/typescript': 7.0.1
   # @pkg-group: graphql-codegen
   # @pkg-automerge
-  '@graphql-codegen/visitor-plugin-common': 7.0.2
+  '@graphql-codegen/visitor-plugin-common': 8.0.4
   # @pkg-group: eslint
   # @pkg-automerge
-  '@graphql-eslint/eslint-plugin': 4.4.0
+  '@graphql-eslint/eslint-plugin': 5.0.0
   # @pkg-group: graphql
   # @pkg-automerge
   '@graphql-tools/mock': 9.1.7
@@ -80,7 +80,7 @@ catalog:
   express: 5.2.1
   # @pkg-group: graphql
   # @pkg-automerge
-  graphql: 16.14.0
+  graphql: 17.1.0
   # @pkg-group: graphql
   # @pkg-automerge
   graphql-depth-limit: 1.1.0

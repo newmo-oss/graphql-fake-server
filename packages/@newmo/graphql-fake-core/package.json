@@ -51,10 +51,10 @@
     "vitest-github-actions-reporter": "catalog:"
   },
   "peerDependencies": {
-    "graphql": "^16.8.1"
+    "graphql": "^16.8.1 || ^17.0.0"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.18.0"
   },
   "publishConfig": {
     "access": "public",

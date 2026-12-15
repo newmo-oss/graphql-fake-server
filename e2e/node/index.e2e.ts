@@ -453,12 +453,12 @@ describe("integration test", async () => {
                 "extensions": {
                   "clientLibrary": {
                     "name": "@apollo/client",
-                    "version": "4.1.9",
+                    "version": "4.3.11",
                   },
                 },
                 "operationName": "CreateBook",
                 "query": "mutation CreateBook($title: String!) {
-                createBook(input: {title: $title}) {
+                createBook(input: { title: $title }) {
                   id
                   title
                   __typename

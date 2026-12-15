@@ -11,7 +11,7 @@
     "updateSnapshot": "vitest run -u && pnpm run codegen"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.18.0"
   },
   "dependencies": {
     "@newmo/graphql-codegen-fake-server-client": "workspace:*",
