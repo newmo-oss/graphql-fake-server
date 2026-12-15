@@ -1,6 +1,6 @@
 {
   "name": "@newmo/graphql-fake-core",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "private": false,
   "description": "GraphQL fake core library",
   "keywords": [
