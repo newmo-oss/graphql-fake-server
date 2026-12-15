@@ -139,7 +139,7 @@ jobs:
             DOCKER_LINE="- Docker image: ghcr.io/$REPOSITORY:v$VERSION"
           else
             HEADLINE="Release v$VERSION was published to npm, but the Docker image was not published ($DOCKER_RESULT)"
-            DOCKER_LINE="- Docker image: retry with \`gh workflow run publish-docker-to-ghr.yaml --repo $REPOSITORY -f tag=v$VERSION -f latest=true\`"
+            DOCKER_LINE="- Docker image: retry with \`gh workflow run publish-docker-to-ghr.yaml --repo $REPOSITORY -f tag=v$VERSION\`, and if v$VERSION is still the newest release, move \`latest\` with \`gh workflow run promote-docker-latest.yaml --repo $REPOSITORY -f tag=v$VERSION\`"
           fi
           gh pr comment "$PR_NUMBER" \
             --repo "$REPOSITORY" \

@@ -1,0 +1,37 @@
+name: Promote a Docker image to latest
+
+# Points `latest` at the image already published for a tag, without rebuilding it,
+# so `latest` has the same digest (and attestation) as the image that was checked.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to promote to latest (e.g. v2.0.0)"
+        required: true
+        type: string
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag the image as latest
+        run: |
+          SOURCE_DIGEST=$(docker buildx imagetools inspect "${IMAGE}:${TAG}" --format '{{json .Manifest}}' | jq -r .digest)
+          docker buildx imagetools create --tag "${IMAGE}:latest" "${IMAGE}@${SOURCE_DIGEST}"
+          LATEST_DIGEST=$(docker buildx imagetools inspect "${IMAGE}:latest" --format '{{json .Manifest}}' | jq -r .digest)
+          if [ "${SOURCE_DIGEST}" != "${LATEST_DIGEST}" ]; then
+            echo "::error::latest (${LATEST_DIGEST}) does not match ${TAG} (${SOURCE_DIGEST})"
+            exit 1
+          fi
+          echo "latest now points to ${TAG} (${SOURCE_DIGEST})" >> "$GITHUB_STEP_SUMMARY"
