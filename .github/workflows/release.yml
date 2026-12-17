@@ -1,6 +1,7 @@
 # This workflow often runs following steps when a PR is merged to main branch.
 # 1. jobs.check checks if we need to release
 # 2. jobs.release publish packages
+# 3. jobs.publish-docker publish the Docker image
 name: Release
 
 on:
@@ -107,8 +108,21 @@ jobs:
           GITHUB_EVENT_PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
           GITHUB_EVENT_PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
 
-  comment:
+  publish-docker:
     needs: release
+    if: needs.release.outputs.released == 'true'
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    uses: ./.github/workflows/publish-docker-to-ghr.yaml
+    with:
+      tag: v${{ needs.release.outputs.version }}
+      latest: true
+
+  comment:
+    needs: [release, publish-docker]
     if: |
       always() &&
       github.event_name == 'pull_request' &&
@@ -120,17 +134,26 @@ jobs:
       - name: Comment on PR - Success
         if: needs.release.result == 'success'
         run: |
+          if [ "$DOCKER_RESULT" = "success" ]; then
+            HEADLINE="Release v$VERSION completed successfully!"
+            DOCKER_LINE="- Docker image: ghcr.io/$REPOSITORY:v$VERSION"
+          else
+            HEADLINE="Release v$VERSION was published to npm, but the Docker image was not published ($DOCKER_RESULT)"
+            DOCKER_LINE="- Docker image: retry with \`gh workflow run publish-docker-to-ghr.yaml --repo $REPOSITORY -f tag=v$VERSION\`, and if v$VERSION is still the newest release, move \`latest\` with \`gh workflow run promote-docker-latest.yaml --repo $REPOSITORY -f tag=v$VERSION\`"
+          fi
           gh pr comment "$PR_NUMBER" \
             --repo "$REPOSITORY" \
-            --body "Release v$VERSION completed successfully!
+            --body "$HEADLINE
 
           - GitHub Release: $RELEASE_URL
+          $DOCKER_LINE
           - Workflow run: $SERVER_URL/$REPOSITORY/actions/runs/$RUN_ID"
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           VERSION: ${{ needs.release.outputs.version }}
           RELEASE_URL: ${{ needs.release.outputs.release-url }}
+          DOCKER_RESULT: ${{ needs.publish-docker.result }}
           SERVER_URL: ${{ github.server_url }}
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
